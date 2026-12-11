@@ -1,0 +1,1354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Madison Holland | Breakfast &amp; Lunch in Holland, PA</title>
+  <meta name="description" content="Cafe Madison Holland at 295 Buck Rd #4, Holland, PA. Homestyle breakfast and lunch served 7 days a week from early morning until 2:15 PM. Cash only (ATM available)." />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --ink: #1f1a17;
+      --muted: #5c534c;
+      --accent: #9c2b23;       /* Classic diner burgundy/red */
+      --accent-dark: #781e18;
+      --gold: #d9822b;
+      --gold-bg: #fdf3e7;
+      --border: #e6dfd5;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top Notice Banner */
+    .holiday-banner {
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .holiday-banner strong { color: #ffe4b5; }
+
+    /* Sticky Top Navigation */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .top-nav-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .nav-brand {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-link {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      background: var(--bg);
+      color: var(--accent);
+    }
+
+    /* Header / Hero */
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 16px 28px;
+      text-align: center;
+    }
+
+    .badge-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+    .badge-open { background: #e8f5e9; color: #1b5e20; }
+    .badge-cash { background: var(--gold-bg); color: #8a4b08; border: 1px solid #f2d3ad; }
+
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 2.1rem;
+      line-height: 1.15;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    /* Quick Action Buttons */
+    .cta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 14px;
+      border-radius: var(--radius);
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 46px;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-secondary { background: var(--bg); color: var(--ink); border: 1px solid var(--border); }
+
+    .info-strip {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+    .info-strip strong {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    section[id] { scroll-margin-top: 64px; }
+
+    /* Vibe / Rotating Photo Showcase */
+    .vibe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 28px;
+    }
+    .vibe-card h2 {
+      font-family: Georgia, serif;
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+    .vibe-card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 14px;
+    }
+
+    .showcase {
+      position: relative;
+      max-width: 440px;
+      margin: 0 auto;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #1f1a17;
+      border: 1px solid var(--border);
+    }
+    .showcase-track {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      min-height: 280px;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+    .slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+      display: block;
+    }
+    .slide-fallback {
+      display: none;
+      position: absolute;
+      inset: 0;
+      padding: 20px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #efe9e0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .slide.broken .slide-fallback { display: flex; }
+    .slide-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 14px 12px;
+      background: linear-gradient(transparent, rgba(20, 15, 12, 0.82));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .showcase-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--ink);
+      font-size: 1.25rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+    .showcase-btn:active { transform: translateY(-50%) scale(0.95); }
+    .showcase-prev { left: 10px; }
+    .showcase-next { right: 10px; }
+
+    .showcase-dots {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: #d3c9bc;
+      cursor: pointer;
+      padding: 0;
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+    .dot-btn.active {
+      width: 24px;
+      background: var(--accent);
+    }
+
+    /* Menu Controls */
+    .menu-header {
+      margin-bottom: 16px;
+    }
+    .menu-header h2 {
+      font-family: Georgia, serif;
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+    .menu-note {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .search-bar {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 1rem; /* 16px prevents iOS zoom on focus */
+      background: var(--surface);
+      margin-bottom: 12px;
+    }
+
+    .meal-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .meal-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 10px 8px;
+      border-radius: var(--radius);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 44px;
+    }
+    .meal-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Menu Sections */
+    .menu-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .menu-section h3 {
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+    }
+    .section-sub {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 12px;
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f3eee7;
+    }
+    .menu-item:last-child { border-bottom: none; }
+    .item-name { font-weight: 600; font-size: 0.96rem; }
+    .item-desc { display: block; font-weight: 400; font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .item-price { font-weight: 700; color: var(--ink); white-space: nowrap; font-size: 0.95rem; text-align: right; }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 28px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    /* Catering & Social Footer */
+    .catering-box {
+      background: var(--gold-bg);
+      border: 1px solid #f0cfa6;
+      border-radius: var(--radius);
+      padding: 18px;
+      text-align: center;
+      margin-top: 24px;
+    }
+    .catering-box h3 {
+      font-family: Georgia, serif;
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px 0;
+      flex-wrap: wrap;
+    }
+    .social-pill {
+      padding: 10px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    @media (max-width: 420px) {
+      h1 { font-size: 1.8rem; }
+      .cta-grid { grid-template-columns: 1fr; }
+      .nav-brand { font-size: 0.92rem; }
+      .nav-link { padding: 6px 9px; font-size: 0.85rem; }
+      .meal-btn { font-size: 0.84rem; padding: 8px 4px; }
+    }
+  </style>
+</head>
+<body id="home">
+
+  <!-- Seasonal / Event Announcement Banner -->
+  <div class="holiday-banner">
+    🎅 <strong>Santa Visits Dec. 20 at 10:00 AM!</strong> &bull; Open Regular Hours Christmas Eve &bull; Closed Christmas Day
+  </div>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav" aria-label="Primary">
+    <div class="top-nav-inner">
+      <a class="nav-brand" href="#home">Cafe Madison</a>
+      <div class="nav-links">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#menu">Menu</a>
+        <a class="nav-link" href="#about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header & Immediate Info -->
+  <header>
+    <div class="badge-row">
+      <span class="badge badge-open">Open 7 Days a Week</span>
+      <span class="badge badge-cash">Cash Only &bull; ATM Inside</span>
+    </div>
+    <h1>Cafe Madison Holland</h1>
+    <p class="subtitle">Classic Homestyle Breakfast &amp; Lunch in Holland, PA</p>
+
+    <div class="cta-grid">
+      <a class="btn btn-primary" style="grid-column: 1 / -1;" href="tel:+12159426386">📞 Call (215) 942-6386</a>
+      <a class="btn btn-secondary" href="https://maps.apple.com/?q=295+Buck+Rd+%234,+Holland,+PA+18966" target="_blank" rel="noopener">📍 Apple Maps</a>
+      <a class="btn btn-secondary" href="https://maps.google.com/?q=295+Buck+Rd+%234,+Holland,+PA+18966" target="_blank" rel="noopener">🗺️ Google Maps</a>
+    </div>
+
+    <div class="info-strip">
+      <div>
+        <strong>Hours</strong>
+        Mon–Sat: 5:30 AM – 2:15 PM<br />
+        Sunday: 6:30 AM – 2:15 PM
+      </div>
+      <div>
+        <strong>Location</strong>
+        295 Buck Rd, Unit #4<br />
+        Holland, PA 18966
+      </div>
+      <div>
+        <strong>Good to Know</strong>
+        Daily Specials Board (Mon–Fri)<br />
+        Pick-Up Catering Available
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Local Vibe & Rotating Photo Showcase -->
+    <section class="vibe-card" id="about">
+      <h2>A Neighborhood Staple on Buck Road</h2>
+      <p>
+        From early-morning regulars to weekend family brunch, Cafe Madison Holland serves generous, made-to-order classics—and our walls are covered with hundreds of photos of the neighbors and regulars who make this place home.
+      </p>
+
+      <div class="showcase" aria-roledescription="carousel" aria-label="Cafe Madison Holland photos">
+        <div class="showcase-track">
+          <figure class="slide active">
+            <img src="./storefront.jpg" alt="Cafe Madison Holland storefront on Buck Road" onerror="this.parentElement.classList.add('broken')" />
+            <div class="slide-fallback">Photo unavailable — place storefront.jpg in the same folder as index.html.</div>
+            <figcaption class="slide-caption">Welcome to Cafe Madison Holland — 295 Buck Rd #4</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="./food.jpg" alt="Freshly prepared breakfast and lunch plates" onerror="this.parentElement.classList.add('broken')" />
+            <div class="slide-fallback">Photo unavailable — place food.jpg in the same folder as index.html.</div>
+            <figcaption class="slide-caption">Made-to-order homestyle breakfast &amp; lunch favorites</figcaption>
+          </figure>
+          <figure class="slide">
+            <img src="./inside.jpg" alt="Cozy dining room and neighborhood photo wall" onerror="this.parentElement.classList.add('broken')" />
+            <div class="slide-fallback">Photo unavailable — place inside.jpg in the same folder as index.html.</div>
+            <figcaption class="slide-caption">Warm neighborhood dining room &amp; regular customer photo wall</figcaption>
+          </figure>
+          <button type="button" class="showcase-btn showcase-prev" aria-label="Previous photo">&#8249;</button>
+          <button type="button" class="showcase-btn showcase-next" aria-label="Next photo">&#8250;</button>
+        </div>
+        <div class="showcase-dots" role="tablist" aria-label="Choose a photo">
+          <button type="button" class="dot-btn active" data-slide="0" aria-label="Photo 1" aria-selected="true"></button>
+          <button type="button" class="dot-btn" data-slide="1" aria-label="Photo 2" aria-selected="false"></button>
+          <button type="button" class="dot-btn" data-slide="2" aria-label="Photo 3" aria-selected="false"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Searchable Full Menu -->
+    <section class="menu-header" id="menu">
+      <h2>Full Menu</h2>
+      <p class="menu-note">Breakfast served from opening until 2:15 PM. Lunch &amp; Platters served every day 11:00 AM – 2:15 PM. All items available while supplies last.</p>
+
+      <input type="search" id="menuSearch" class="search-bar" placeholder="Search menu (e.g., scrapple, omelette, cheesesteak, gyro, waffles)..." aria-label="Search menu" />
+
+      <div class="meal-tabs" role="tablist" aria-label="Menu view">
+        <button type="button" class="meal-btn active" data-meal="all">Full Menu</button>
+        <button type="button" class="meal-btn" data-meal="breakfast">Breakfast</button>
+        <button type="button" class="meal-btn" data-meal="lunch">Lunch (11am+)</button>
+      </div>
+
+      <div class="filter-tabs" role="tablist" aria-label="Menu categories">
+        <button type="button" class="tab-btn active" data-filter="all">All Categories</button>
+        <button type="button" class="tab-btn" data-filter="specials" data-meal="breakfast">Breakfast Specials</button>
+        <button type="button" class="tab-btn" data-filter="eggs" data-meal="breakfast">Eggs, Omelets &amp; Low-Carb</button>
+        <button type="button" class="tab-btn" data-filter="griddle" data-meal="breakfast">Hotcakes, French Toast &amp; Waffles</button>
+        <button type="button" class="tab-btn" data-filter="breakfast-sandwiches" data-meal="breakfast">Breakfast Sandwiches, Grits &amp; Extras</button>
+        <button type="button" class="tab-btn" data-filter="beverages" data-meal="all-times">Beverages</button>
+        <button type="button" class="tab-btn" data-filter="appetizers" data-meal="lunch">Appetizers, Sides &amp; Extras</button>
+        <button type="button" class="tab-btn" data-filter="lunch-sandwiches" data-meal="lunch">Sandwiches, Clubs &amp; Wraps</button>
+        <button type="button" class="tab-btn" data-filter="steaks-burgers" data-meal="lunch">Cheesesteaks, Hoagies &amp; Burgers</button>
+        <button type="button" class="tab-btn" data-filter="salads" data-meal="lunch">Salads &amp; Soup</button>
+        <button type="button" class="tab-btn" data-filter="platters" data-meal="lunch">Platters &amp; Greek</button>
+        <button type="button" class="tab-btn" data-filter="kids-desserts" data-meal="lunch">Kids &amp; Desserts</button>
+      </div>
+    </section>
+
+    <div id="menuContainer">
+      <div id="emptyState" class="empty-state">
+        No menu items matched your search. Try clearing the search box or switching tabs.
+      </div>
+
+      <!-- ==================== BREAKFAST ==================== -->
+
+      <!-- BREAKFAST SPECIALS -->
+      <div class="menu-section" data-category="specials" data-meal="breakfast">
+        <h3>Breakfast Specials</h3>
+        <p class="section-sub">Mon–Sat 6:00 AM–12:00 PM &bull; Sun 7:00 AM–2:15 PM. Includes one free refill of coffee or tea. No substitutions / no deductions. All eggs prepared the same way for each order. (Egg whites +$0.65, Egg Beaters +$1.25. Mon–Fri potatoes are Lyonnaise with fried onions; no onions upon request.)</p>
+
+        <div class="menu-item"><div class="item-name">#1. Three Eggs with Home Fries &amp; Toast, Coffee or Hot Tea</div><div class="item-price">$5.95</div></div>
+        <div class="menu-item"><div class="item-name">#2. Three Eggs with Home Fries &amp; Toast, Coffee or Hot Tea (with Meat)<span class="item-desc">Choice of Bacon, Ham, Sausage Link, Sausage Patty, Scrapple, Taylor Pork Roll or Turkey Sausage</span></div><div class="item-price">$8.65</div></div>
+        <div class="menu-item"><div class="item-name">#3. Hotcakes (3) with Coffee or Hot Tea<span class="item-desc">With choice of Bacon, Ham, Sausage Link, Sausage Patty, Scrapple, Taylor Pork Roll or Turkey Sausage: $8.75</span></div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">#4. Egg Muffin with Home Fries, Coffee or Hot Tea<span class="item-desc">One Egg, Cheese &amp; Taylor Pork Roll on an English Muffin</span></div><div class="item-price">$6.25</div></div>
+        <div class="menu-item"><div class="item-name">#5. Toasted Bagel with Cream Cheese, Coffee or Hot Tea<span class="item-desc">Plain, Strawberry or Blueberry Cream Cheese</span></div><div class="item-price">$3.75</div></div>
+        <div class="menu-item"><div class="item-name">#7. French Toast with Coffee or Hot Tea<span class="item-desc">With choice of Bacon, Ham, Sausage Link, Sausage Patty, Scrapple, Taylor Pork Roll or Turkey Sausage: $8.75</span></div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">#9. Two Eggs with Home Fries, Toast, Coffee or Hot Tea</div><div class="item-price">$4.50</div></div>
+        <div class="menu-item"><div class="item-name">#10. Two Eggs with Home Fries &amp; Toast, Coffee or Hot Tea (with Meat)<span class="item-desc">Choice of Bacon, Ham, Sausage Link, Sausage Patty, Scrapple, Taylor Pork Roll or Turkey Sausage</span></div><div class="item-price">$8.00</div></div>
+        <div class="menu-item"><div class="item-name">#11. Two Eggs with Home Fries &amp; Toast (No Coffee)</div><div class="item-price">$3.25</div></div>
+        <div class="menu-item"><div class="item-name">#12. Hotcakes (2) or French Toast (2), Topped with Two Eggs (Any Style), Coffee or Hot Tea<span class="item-desc">With choice of Bacon, Ham, Sausage Link, Sausage Patty, Scrapple, Taylor Pork Roll or Turkey Sausage: $8.75</span></div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">#13. Eggs Benedict with Home Fries, Coffee or Hot Tea<span class="item-desc">Two Poached Eggs, Sliced Canadian Bacon on an English Muffin with Hollandaise Sauce</span></div><div class="item-price">$8.75</div></div>
+        <div class="menu-item"><div class="item-name">#14. Waffle with Coffee or Hot Tea<span class="item-desc">With choice of Bacon, Ham, Sausage Link, Sausage Patty, Scrapple, Taylor Pork Roll or Turkey Sausage: $8.75</span></div><div class="item-price">$6.75</div></div>
+      </div>
+
+      <!-- BREAKFAST SPECIAL EXTRAS -->
+      <div class="menu-section" data-category="specials" data-meal="breakfast">
+        <h3>Breakfast Special Extras</h3>
+        <div class="menu-item"><div class="item-name">Bagel Instead of Toast</div><div class="item-price">+$0.80</div></div>
+        <div class="menu-item"><div class="item-name">Bagel with Cream Cheese Instead of Toast</div><div class="item-price">+$1.80</div></div>
+        <div class="menu-item"><div class="item-name">English Muffin Instead of Toast</div><div class="item-price">+$0.80</div></div>
+        <div class="menu-item"><div class="item-name">Extra Egg</div><div class="item-price">+$0.65</div></div>
+        <div class="menu-item"><div class="item-name">Hot Sausage Links, Turkey Bacon, Kielbasa, Hamburger Patty, Hot Sausage Patty or Canadian Bacon</div><div class="item-price">+$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Tomatoes, Applesauce, French Fries or Cup of Grits Instead of Home Fries with Special</div><div class="item-price">+$0.25</div></div>
+      </div>
+
+      <!-- EGGS -->
+      <div class="menu-section" data-category="eggs" data-meal="breakfast">
+        <h3>Eggs</h3>
+        <p class="section-sub">Served with Home Fries, Toast &amp; Coffee. Styles: Over Easy, Over Light, Over Med., Over Med. Med., Over Med. Well, Over Well, Basted, Mess, Poached, Over Hard, Scrambled, Up or Soft Boiled.</p>
+
+        <div class="menu-item"><div class="item-name">One Egg (Any Style)</div><div class="item-price">$4.60</div></div>
+        <div class="menu-item"><div class="item-name">One Egg with Meat<span class="item-desc">Choice of Bacon, Ham, Sausage (lg) Links, Sausage Patties, Scrapple, Taylor Pork Roll, Turkey Bacon or Turkey Sausage</span></div><div class="item-price">$7.60</div></div>
+        <div class="menu-item"><div class="item-name">One Egg with Specialty Meat<span class="item-desc">Canadian Bacon, Hamburger Patty, Kielbasa, Hot Sausage Links, Hot Sausage Patties or Turkey Bacon</span></div><div class="item-price">$8.10</div></div>
+        <div class="menu-item"><div class="item-name">Two Eggs (Any Style)</div><div class="item-price">$5.25</div></div>
+        <div class="menu-item"><div class="item-name">Two Eggs with Meat<span class="item-desc">Choice of Bacon, Ham, Sausage (lg) Links, Scrapple, Taylor Pork Roll or Turkey Sausage</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Two Eggs with Specialty Meat<span class="item-desc">Canadian Bacon, Hamburger Patty, Kielbasa, Hot Sausage Links, Hot Sausage Patties or Turkey Bacon</span></div><div class="item-price">$8.75</div></div>
+        <div class="menu-item"><div class="item-name">Eggs Benedict<span class="item-desc">Eggs, Canadian Bacon &amp; Hollandaise Sauce on English Muffin</span></div><div class="item-price">$9.55</div></div>
+        <div class="menu-item"><div class="item-name">Eggs Florentine Benedict<span class="item-desc">Eggs, Spinach, Tomatoes &amp; Hollandaise Sauce on English Muffin</span></div><div class="item-price">$7.85</div></div>
+        <div class="menu-item"><div class="item-name">Each Extra Egg</div><div class="item-price">+$0.65</div></div>
+      </div>
+
+      <!-- BREAKFAST FAVORITES -->
+      <div class="menu-section" data-category="eggs" data-meal="breakfast">
+        <h3>Breakfast Favorites</h3>
+        <p class="section-sub">Coffee Extra.</p>
+
+        <div class="menu-item"><div class="item-name">Cup of Greek Yogurt<span class="item-desc">with a lil honey</span></div><div class="item-price">$3.00</div></div>
+        <div class="menu-item"><div class="item-name">Bowl of Greek Yogurt<span class="item-desc">with a lil honey</span></div><div class="item-price">$4.00</div></div>
+        <div class="menu-item"><div class="item-name">Bowl of Greek Yogurt with Fruit<span class="item-desc">Choice of Fresh Blueberries, Strawberries, Bananas or Granola, and a lil honey</span></div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Assorted Cold Cereal<span class="item-desc">Ask For Selection</span></div><div class="item-price">$2.25</div></div>
+        <div class="menu-item"><div class="item-name">Hot Oatmeal</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Hot Oatmeal with Fruit &amp; Cream<span class="item-desc">Peaches &amp; Cream, Strawberries &amp; Cream, Bananas &amp; Cream or Blueberries &amp; Cream</span></div><div class="item-price">$4.00</div></div>
+        <div class="menu-item"><div class="item-name">Creamed Chipped Beef on Toast<span class="item-desc">with Potatoes</span></div><div class="item-price">$6.25</div></div>
+        <div class="menu-item"><div class="item-name">Creamed Chipped Beef in Bread Bowl<span class="item-desc">with Potatoes</span></div><div class="item-price">$8.05</div></div>
+        <div class="menu-item"><div class="item-name">Biscuits &amp; Gravy<span class="item-desc">with Potatoes</span></div><div class="item-price">$7.00</div></div>
+      </div>
+
+      <!-- 3-EGG OMELETS -->
+      <div class="menu-section" data-category="eggs" data-meal="breakfast">
+        <h3>Omelets (3 Eggs)</h3>
+        <p class="section-sub">Served with Home Fries &amp; Toast (Coffee Extra).</p>
+
+        <div class="menu-item"><div class="item-name">Plain Omelet</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Cheese Omelet</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Bacon Cheese Omelet</div><div class="item-price">$7.75</div></div>
+        <div class="menu-item"><div class="item-name">Ham Cheese Omelet</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Sausage Cheese Omelet</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Pork Roll Cheese Omelet</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Bacon &amp; Cheddar Omelet</div><div class="item-price">$8.75</div></div>
+        <div class="menu-item"><div class="item-name">Franks &amp; Cheese Omelet</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Kielbasa Cheese Omelet</div><div class="item-price">$8.00</div></div>
+        <div class="menu-item"><div class="item-name">Pepperoni &amp; Mozzarella Omelet</div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Pepperoni Pizza Omelet<span class="item-desc">Red Sauce, Mozzarella and Pepperoni</span></div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Meatball, Mozzarella &amp; Red Sauce Omelet</div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Greek Feta Omelet<span class="item-desc">Feta Cheese, Olives, Spinach, Onions &amp; Tomato</span></div><div class="item-price">$8.15</div></div>
+        <div class="menu-item"><div class="item-name">Spinach Feta Cheese Omelet</div><div class="item-price">$6.85</div></div>
+        <div class="menu-item"><div class="item-name">Roasted Red Pepper Mozzarella Omelet</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Spinach, Tomato &amp; Provolone Omelet</div><div class="item-price">$7.10</div></div>
+        <div class="menu-item"><div class="item-name">Spinach, Onion, Tomato &amp; Pepper Jack Omelet</div><div class="item-price">$7.35</div></div>
+        <div class="menu-item"><div class="item-name">Spanish Cheddar Omelet<span class="item-desc">Salsa, Green Peppers &amp; Onions</span></div><div class="item-price">$7.30</div></div>
+        <div class="menu-item"><div class="item-name">Baby Portobello Mushroom Omelet</div><div class="item-price">$6.20</div></div>
+        <div class="menu-item"><div class="item-name">Baby Portobello Mushroom Cheese Omelet</div><div class="item-price">$6.70</div></div>
+        <div class="menu-item"><div class="item-name">Broccoli Cheddar Omelet</div><div class="item-price">$6.60</div></div>
+        <div class="menu-item"><div class="item-name">Western Cheese Omelet</div><div class="item-price">$8.30</div></div>
+        <div class="menu-item"><div class="item-name">Cheeseburger Omelet</div><div class="item-price">$8.50</div></div>
+        <div class="menu-item"><div class="item-name">Cheese Steak Omelet</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Cheese Lovers Omelet<span class="item-desc">Cheddar, American, Swiss &amp; Mozzarella</span></div><div class="item-price">$8.00</div></div>
+        <div class="menu-item"><div class="item-name">Meat Lovers &amp; Cheese Omelet<span class="item-desc">Bacon, Pork Roll, Ham &amp; Sausage</span></div><div class="item-price">$11.25</div></div>
+        <div class="menu-item"><div class="item-name">Veggie Cheese Omelet<span class="item-desc">Green Peppers, Onions, Tomatoes &amp; Baby Portobello Mushrooms</span></div><div class="item-price">$8.00</div></div>
+        <div class="menu-item"><div class="item-name">El Diablo Cheddar Omelet<span class="item-desc">Hot Sausage, Hot Peppers, Onion &amp; Pepper Jack</span></div><div class="item-price">$10.30</div></div>
+        <div class="menu-item"><div class="item-name">Polish Cheddar Omelet<span class="item-desc">Kielbasa, Spinach, Sweet Peppers and Cheddar</span></div><div class="item-price">$9.35</div></div>
+        <div class="menu-item"><div class="item-name">Italian Provolone Omelet<span class="item-desc">Roasted Red Peppers, Sausage, Fried Onion, Parmesan &amp; Provolone</span></div><div class="item-price">$8.55</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Sausage Cheese Omelet</div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Chipped Beef Cheese Omelet</div><div class="item-price">$8.50</div></div>
+        <div class="menu-item"><div class="item-name">Each Extra Egg</div><div class="item-price">+$0.65</div></div>
+      </div>
+
+      <!-- LOW-CARB BREAKFASTS -->
+      <div class="menu-section" data-category="eggs" data-meal="breakfast">
+        <h3>Low-Carb Breakfasts</h3>
+        <div class="menu-item"><div class="item-name">1. Three Eggs with Two Breakfast Meat Sides</div><div class="item-price">$7.95</div></div>
+        <div class="menu-item"><div class="item-name">2. Three Eggs with Cheese and One Breakfast Meat Side</div><div class="item-price">$5.45</div></div>
+        <div class="menu-item"><div class="item-name">3. Three Eggs, Cheeseburger Patty and One Breakfast Meat Side</div><div class="item-price">$8.95</div></div>
+        <div class="menu-item"><div class="item-name">4. Four Eggs with Cheese and Two Breakfast Meat Sides</div><div class="item-price">$9.10</div></div>
+        <div class="menu-item"><div class="item-name">Each Extra Egg</div><div class="item-price">+$0.65</div></div>
+        <div class="menu-item"><div class="item-name">Kielbasa, Hamburger Patty or Canadian Bacon as Breakfast Meat Side</div><div class="item-price">+$0.50</div></div>
+      </div>
+
+      <!-- FRENCH TOAST -->
+      <div class="menu-section" data-category="griddle" data-meal="breakfast">
+        <h3>French Toast</h3>
+        <p class="section-sub">On Texas Toast (Thin, White, Multigrain or Rye also available — please ask). Coffee Extra.</p>
+
+        <div class="menu-item"><div class="item-name">French Toast</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon French Toast</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Raisin French Toast</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Crunch French Toast</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Bun French Toast<span class="item-desc">Choice of Strawberries, Blueberries or Bananas: $9.00 &bull; With Raisins or Walnuts: $9.75</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Stuffed Strawberry Cream Cheese French Toast</div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Stuffed Blueberry Cream Cheese French Toast</div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Pebbles French Toast<span class="item-desc">Fruity Pebbles</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Fruity French Toast<span class="item-desc">Fresh Bananas, Strawberries and Blueberries on top</span></div><div class="item-price">$10.50</div></div>
+        <div class="menu-item"><div class="item-name">Banana Foster French Toast<span class="item-desc">Sliced, Grilled Bananas &amp; Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Apple Fritter French Toast</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Cannoli Cream French Toast</div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter Chip French Toast</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Chocolate Chip French Toast</div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter &amp; Chocolate Chip French Toast</div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter &amp; Jelly Stuffed French Toast<span class="item-desc">Choice of Grape, Strawberry or Pineapple Jelly</span></div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Granola Pecan French Toast</div><div class="item-price">$8.25</div></div>
+      </div>
+
+      <!-- HOTCAKES -->
+      <div class="menu-section" data-category="griddle" data-meal="breakfast">
+        <h3>Hotcakes</h3>
+        <p class="section-sub">Coffee Extra.</p>
+
+        <div class="menu-item"><div class="item-name">One Hotcake</div><div class="item-price">$2.00</div></div>
+        <div class="menu-item"><div class="item-name">Short Stack</div><div class="item-price">$4.00</div></div>
+        <div class="menu-item"><div class="item-name">Hotcakes<span class="item-desc">Silver Dollar Hotcakes On Request</span></div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Hotcakes with Blueberries, Strawberries, Chocolate Chips or Bananas<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Fruity Hotcakes<span class="item-desc">Fresh Bananas, Strawberries &amp; Blueberries, with Whipped Cream</span></div><div class="item-price">$10.50</div></div>
+        <div class="menu-item"><div class="item-name">Pineapple Walnut Upside Down Hotcakes<span class="item-desc">Pineapple, Walnut &amp; Brown Sugar, with Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">S'mores Hotcakes<span class="item-desc">Granola, Chocolate Chips, Marshmallows, with Whipped Cream</span></div><div class="item-price">$10.50</div></div>
+        <div class="menu-item"><div class="item-name">Banana Walnut Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Banana Chocolate Chip Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Coconut Almond Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Coconut Chocolate Chip (Almond Joy) Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$9.75</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Pecan Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Granola Pecan Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Swirl Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Pumpkin Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Pumpkin Hotcakes with Walnuts<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Oatmeal Cinnamon Raisin Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter Chip Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter Chocolate Chip Hotcakes<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$9.00</div></div>
+        <div class="menu-item"><div class="item-name">Pebbles Hot Cakes<span class="item-desc">Fruity Pebbles with Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Mickey Mouse Hotcake<span class="item-desc">with Whipped Cream</span></div><div class="item-price">$4.50</div></div>
+        <div class="menu-item"><div class="item-name">Bird Nest<span class="item-desc">2 Hotcakes, 2 Eggs Over Light or Any Style on Top</span></div><div class="item-price">$5.30</div></div>
+      </div>
+
+      <!-- WAFFLES -->
+      <div class="menu-section" data-category="griddle" data-meal="breakfast">
+        <h3>Waffles</h3>
+        <p class="section-sub">Coffee Extra.</p>
+
+        <div class="menu-item"><div class="item-name">Waffle</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Waffle with Choice of Fresh Bananas, Blueberries, Strawberries or Mini Chocolate Chips<span class="item-desc">Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Banana Walnut Waffle<span class="item-desc">Cinnamon, Whipped Cream</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Pumpkin Waffle<span class="item-desc">Cinnamon, Whipped Cream</span></div><div class="item-price">$7.50</div></div>
+        <div class="menu-item"><div class="item-name">Fruity Waffle<span class="item-desc">Bananas, Strawberries, Blueberries, Whipped Cream</span></div><div class="item-price">$10.50</div></div>
+        <div class="menu-item"><div class="item-name">Granola S'mores Waffle<span class="item-desc">Chocolate Chips, Granola &amp; Marshmallows, Whipped Cream</span></div><div class="item-price">$10.50</div></div>
+        <div class="menu-item"><div class="item-name">Waffle with Chicken<span class="item-desc">with Sauce</span></div><div class="item-price">$10.00</div></div>
+      </div>
+
+      <!-- GRITS -->
+      <div class="menu-section" data-category="breakfast-sandwiches" data-meal="breakfast">
+        <h3>Grits</h3>
+        <p class="section-sub">Coffee Extra.</p>
+
+        <div class="menu-item"><div class="item-name">Grits</div><div class="item-price">Cup $1.75 / Bowl $2.50</div></div>
+        <div class="menu-item"><div class="item-name">Bowl of Cheese Grits<span class="item-desc">Cheddar, Cream</span></div><div class="item-price">$3.00</div></div>
+        <div class="menu-item"><div class="item-name">Bowl of Southern Grits<span class="item-desc">Ground Sausage, Cheddar, Cream</span></div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Bowl of Spicy Grits<span class="item-desc">Spicy Ground Sausage, Cheddar, Cream</span></div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Bowl of Shrimp Grits<span class="item-desc">Shrimp, Cheddar, Cream</span></div><div class="item-price">$7.50</div></div>
+      </div>
+
+      <!-- BREAKFAST WRAP & SANDWICHES ON TOAST -->
+      <div class="menu-section" data-category="breakfast-sandwiches" data-meal="breakfast">
+        <h3>Breakfast Sandwiches On Toast &amp; Wrap</h3>
+        <p class="section-sub">Kaiser Roll, Soft Brioche Roll, Pita Bread, Wrap or Croissant Instead of Toast — Upcharge $0.30.</p>
+
+        <div class="menu-item"><div class="item-name">Breakfast Wrap<span class="item-desc">3 Eggs, Choice of Meat and Cheese on Plain Wrap</span></div><div class="item-price">$6.45</div></div>
+        <div class="menu-item"><div class="item-name">One Egg Muffin<span class="item-desc">1 Egg, Cheese, 1 Taylor Pork Roll</span></div><div class="item-price">$4.15</div></div>
+        <div class="menu-item"><div class="item-name">Bacon &amp; Two Eggs Sandwich</div><div class="item-price">$4.25</div></div>
+        <div class="menu-item"><div class="item-name">Green Pepper &amp; Two Eggs Sandwich</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Sausage &amp; Two Eggs Sandwich</div><div class="item-price">$3.50</div></div>
+        <div class="menu-item"><div class="item-name">Kielbasa, Two Eggs &amp; Cheese Sandwich</div><div class="item-price">$4.25</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Bacon, Two Eggs &amp; Cheese Sandwich</div><div class="item-price">$4.25</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Sausage, Two Eggs &amp; Cheese Sandwich</div><div class="item-price">$4.60</div></div>
+        <div class="menu-item"><div class="item-name">Bacon Sandwich<span class="item-desc">5 Strips of Bacon</span></div><div class="item-price">$4.45</div></div>
+        <div class="menu-item"><div class="item-name">Scrapple Sandwich<span class="item-desc">1 Piece</span></div><div class="item-price">$3.70</div></div>
+        <div class="menu-item"><div class="item-name">Two Eggs Sandwich</div><div class="item-price">$2.00</div></div>
+        <div class="menu-item"><div class="item-name">Ham &amp; Two Eggs Sandwich</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Ham, Two Eggs &amp; Cheese Sandwich</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Hot Dog, Two Eggs &amp; Cheese Sandwich</div><div class="item-price">$4.50</div></div>
+        <div class="menu-item"><div class="item-name">Pork Roll Sandwich</div><div class="item-price">$3.70</div></div>
+        <div class="menu-item"><div class="item-name">Pork Roll with Cheese</div><div class="item-price">$4.20</div></div>
+        <div class="menu-item"><div class="item-name">Western Sandwich with Two Eggs</div><div class="item-price">$4.30</div></div>
+      </div>
+
+      <!-- BREAKFAST EXTRAS -->
+      <div class="menu-section" data-category="breakfast-sandwiches" data-meal="breakfast">
+        <h3>Breakfast Extras</h3>
+
+        <div class="menu-item"><div class="item-name">Home Fries or French Fries</div><div class="item-price">Sm $1.50 / Lg $3.00</div></div>
+        <div class="menu-item"><div class="item-name">Bacon, Ham, Sausage (lg) Links, Sausage Patties, Scrapple, Taylor Pork Roll or Turkey Sausage</div><div class="item-price">$3.00</div></div>
+        <div class="menu-item"><div class="item-name">Hot Sausage Links, Hot Sausage Patties, Turkey Bacon, Canadian Bacon, Hamburger Patty or Kielbasa</div><div class="item-price">$3.50</div></div>
+        <div class="menu-item"><div class="item-name">Side of Creamed Chipped Beef</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Side of Sausage Gravy</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Bagel<span class="item-desc">Plain, Cinnamon Raisin, Blueberry, Onion or Everything</span></div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Cream Cheese, Blueberry Cream Cheese or Strawberry Cream Cheese</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">Bagel with Cream Cheese<span class="item-desc">Plain, Blueberry Cream Cheese or Strawberry Cream Cheese</span></div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Blueberry Muffin</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Corn Muffin</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Bun</div><div class="item-price">$3.50</div></div>
+        <div class="menu-item"><div class="item-name">Toast<span class="item-desc">White, Soft Rye, Jewish Rye, Wheat, Multi-Grain</span></div><div class="item-price">$0.70</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Toast</div><div class="item-price">$0.80</div></div>
+        <div class="menu-item"><div class="item-name">Cinnamon Raisin Toast</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">Flour Wraps</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">English Muffin</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Biscuits (2)</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">Bread Bowl</div><div class="item-price">$2.00</div></div>
+        <div class="menu-item"><div class="item-name">Soft Roll / Pita / Croissant / Wrap / Kaiser Roll</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">Fruit<span class="item-desc">Fresh Bananas, Strawberries or Blueberries</span></div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Raisins or Nuts<span class="item-desc">Pecans, Walnuts or Shaved Almonds</span></div><div class="item-price">$0.75</div></div>
+        <div class="menu-item"><div class="item-name">Granola</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Marshmallows</div><div class="item-price">$1.50</div></div>
+      </div>
+
+      <!-- BEVERAGES (Available All Day) -->
+      <div class="menu-section" data-category="beverages" data-meal="all-times">
+        <h3>Beverages</h3>
+
+        <div class="menu-item"><div class="item-name">Apple, Orange, Grapefruit, Pineapple, Cranberry or Tomato Juice</div><div class="item-price">Sm $1.25 / Med $1.75 / Lg $2.00</div></div>
+        <div class="menu-item"><div class="item-name">Soda (One Free Refill)<span class="item-desc">Pepsi, Diet Pepsi, Mug Root Beer, Mountain Dew, Sierra Mist, Fruit Punch or Pink Lemonade</span></div><div class="item-price">$1.75</div></div>
+        <div class="menu-item"><div class="item-name">Club Soda or Seltzer (One Free Refill)</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">Iced Tea (One Free Refill)</div><div class="item-price">$1.75</div></div>
+        <div class="menu-item"><div class="item-name">Milk or 2%/Low-Fat</div><div class="item-price">Med $1.50 / Lg $1.75</div></div>
+        <div class="menu-item"><div class="item-name">Chocolate Milk</div><div class="item-price">Med $1.75 / Lg $2.00</div></div>
+        <div class="menu-item"><div class="item-name">Coffee (Lacas - One Free Refill)</div><div class="item-price">$1.75</div></div>
+        <div class="menu-item"><div class="item-name">Large Coffee To Go</div><div class="item-price">$2.25</div></div>
+        <div class="menu-item"><div class="item-name">Large Hot Tea To Go</div><div class="item-price">$2.25</div></div>
+        <div class="menu-item"><div class="item-name">Brewed Decaf Coffee (One Free Refill)</div><div class="item-price">$1.75</div></div>
+        <div class="menu-item"><div class="item-name">Hot Tea (One Free Refill)</div><div class="item-price">$1.75</div></div>
+        <div class="menu-item"><div class="item-name">Assorted Hot Teas<span class="item-desc">Choice of Green Tea, Chamomile, Black Cherry, Wild Raspberry, English Breakfast, Earl Grey, Chai Spice or Cinnamon Apple Spice</span></div><div class="item-price">$1.75</div></div>
+        <div class="menu-item"><div class="item-name">Cappuccino</div><div class="item-price">Sm $1.75 / Lg $2.00</div></div>
+        <div class="menu-item"><div class="item-name">Hot Chocolate</div><div class="item-price">Sm $1.75 / Lg $2.00</div></div>
+      </div>
+
+      <!-- ==================== LUNCH (11:00 AM - 2:15 PM) ==================== -->
+
+      <!-- APPETIZERS -->
+      <div class="menu-section" data-category="appetizers" data-meal="lunch">
+        <h3>Appetizers</h3>
+        <p class="section-sub">Lunch served every day 11:00 AM to 2:15 PM.</p>
+
+        <div class="menu-item"><div class="item-name">French Fries</div><div class="item-price">Sm $1.50 / Lg $3.00</div></div>
+        <div class="menu-item"><div class="item-name">Home Fries</div><div class="item-price">Sm $1.50 / Lg $3.00</div></div>
+        <div class="menu-item"><div class="item-name">Sweet Potato Fries</div><div class="item-price">Sm $2.00 / Lg $4.00</div></div>
+        <div class="menu-item"><div class="item-name">Cheese Fries<span class="item-desc">with Cheez Whiz</span></div><div class="item-price">Sm $2.25 / Lg $3.75</div></div>
+        <div class="menu-item"><div class="item-name">Pizza Fries<span class="item-desc">with Mozzarella Cheese &amp; Red Sauce</span></div><div class="item-price">Sm $2.25 / Lg $4.25</div></div>
+        <div class="menu-item"><div class="item-name">Mozzarella Fries</div><div class="item-price">Sm $2.05 / Lg $4.00</div></div>
+        <div class="menu-item"><div class="item-name">Onion Rings (8)</div><div class="item-price">$3.50</div></div>
+        <div class="menu-item"><div class="item-name">Pita Bread with Cucumber Sauce (Tzatziki)</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Mozzarella Sticks (5)<span class="item-desc">with Red Sauce</span></div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Fingers (5)</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Nuggets (10)</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Honey Barbecue Chicken Nuggets or Fingers</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Buffalo Chicken Nuggets or Fingers<span class="item-desc">with Blue Cheese: $6.75</span></div><div class="item-price">$6.00</div></div>
+      </div>
+
+      <!-- ULTIMATE BLTs -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>Ultimate BLTs</h3>
+        <p class="section-sub">Served On Texas Toast &bull; Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Ultimate BLT<span class="item-desc">Bacon, Lettuce, Tomato &amp; Mayo</span></div><div class="item-price">$4.50</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Turkey BLT<span class="item-desc">Turkey Bacon, Lettuce, Tomato &amp; Mayo</span></div><div class="item-price">$7.00</div></div>
+      </div>
+
+      <!-- GRILLED CHEESE SANDWICHES -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>Grilled Cheese Sandwiches &amp; Melts</h3>
+        <p class="section-sub">Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Grilled Cheese</div><div class="item-price">$3.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Cheese &amp; Tomato</div><div class="item-price">$3.50</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Cheese &amp; Bacon</div><div class="item-price">$5.75</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Cheese &amp; Canadian Bacon</div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Cheese &amp; Tuna</div><div class="item-price">$5.85</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Cheese &amp; Ham</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Reuben<span class="item-desc">Corned Beef, Sauerkraut or Cole Slaw, Swiss Cheese &amp; Russian Dressing on Rye</span></div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Turkey Reuben<span class="item-desc">with Sauerkraut or Cole Slaw, Swiss Cheese &amp; Russian Dressing on Rye</span></div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Chicken Reuben<span class="item-desc">with Sauerkraut or Cole Slaw, Swiss Cheese &amp; Russian Dressing on Rye</span></div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Hamburger Reuben<span class="item-desc">with Sauerkraut or Cole Slaw, Swiss Cheese &amp; Russian Dressing on Rye</span></div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Patty Melt on Rye<span class="item-desc">with Swiss Cheese</span></div><div class="item-price">$4.70</div></div>
+      </div>
+
+      <!-- ULTIMATE GRILLED CHEESE SANDWICHES -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>Ultimate Grilled Cheese Sandwiches</h3>
+        <p class="section-sub">Served on Texas Bread &bull; Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Ultimate Grilled Cheese</div><div class="item-price">$3.30</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Grilled Cheese &amp; Tomato</div><div class="item-price">$3.80</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Grilled Cheese &amp; Bacon</div><div class="item-price">$6.05</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Grilled Cheese &amp; Canadian Bacon</div><div class="item-price">$7.30</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Grilled Cheese &amp; Tuna</div><div class="item-price">$6.15</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Grilled Cheese &amp; Ham</div><div class="item-price">$6.30</div></div>
+      </div>
+
+      <!-- TASTY SANDWICH SUGGESTIONS -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>Tasty Sandwich Suggestions</h3>
+        <p class="section-sub">Served on Bread or Toast &bull; Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50. Kaiser Roll, Pita, Soft Brioche Roll, Wrap or Croissant Instead of Bread or Toast — Upcharge $0.30.</p>
+
+        <div class="menu-item"><div class="item-name">American Cheese</div><div class="item-price">$3.00</div></div>
+        <div class="menu-item"><div class="item-name">Ham &amp; American Cheese</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Bacon, Lettuce &amp; Tomato with Mayo</div><div class="item-price">$4.25</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter &amp; Jelly<span class="item-desc">Choice of Grape, Strawberry or Pineapple Jelly</span></div><div class="item-price">$2.95</div></div>
+        <div class="menu-item"><div class="item-name">Deviled Crab Sandwich (Fried)</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">(Real) Chicken Salad Sandwich</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Cold (Real) Roast Beef Sandwich</div><div class="item-price">$4.85</div></div>
+        <div class="menu-item"><div class="item-name">Corned Beef Sandwich</div><div class="item-price">$4.85</div></div>
+        <div class="menu-item"><div class="item-name">Corned Beef &amp; Cole Slaw</div><div class="item-price">$5.60</div></div>
+        <div class="menu-item"><div class="item-name">Corned Beef &amp; Swiss Cheese</div><div class="item-price">$5.35</div></div>
+        <div class="menu-item"><div class="item-name">Egg Salad Sandwich<span class="item-desc">3 Eggs</span></div><div class="item-price">$3.45</div></div>
+        <div class="menu-item"><div class="item-name">Liverwurst &amp; Onion Sandwich</div><div class="item-price">$3.90</div></div>
+        <div class="menu-item"><div class="item-name">Sliced Hard Boiled Egg<span class="item-desc">3 Eggs</span></div><div class="item-price">$3.45</div></div>
+        <div class="menu-item"><div class="item-name">Tuna Fish Salad Sandwich</div><div class="item-price">$4.75</div></div>
+        <div class="menu-item"><div class="item-name">(Real) Sliced Turkey Breast</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Fried Chicken Breast</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Parmigiana Sandwich (Fried or Grilled)<span class="item-desc">with Mozzarella Cheese &amp; Red Sauce</span></div><div class="item-price">$5.75</div></div>
+        <div class="menu-item"><div class="item-name">Flounder Sandwich</div><div class="item-price">$6.00</div></div>
+      </div>
+
+      <!-- NEW SANDWICHES -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>New Sandwiches</h3>
+        <p class="section-sub">Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Grilled BBQ Chicken Sandwich<span class="item-desc">with Lettuce &amp; Tomatoes on Roll</span></div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Ultimate Chicken Sandwich (Fried or Grilled)<span class="item-desc">with Pickles, Lettuce, Tomatoes, Bacon, BBQ Sauce and Mayo on Roll</span></div><div class="item-price">$8.15</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Cordon Bleu on Garlic Roll<span class="item-desc">Fried Chicken with Ham, Swiss Cheese and Honey Mustard</span></div><div class="item-price">$8.50</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Florentine Sandwich (Grilled)<span class="item-desc">Spinach, Lemon, Garlic, Provolone, Roasted Red Peppers on Garlic Roll</span></div><div class="item-price">$6.85</div></div>
+        <div class="menu-item"><div class="item-name">Monte Cristo Sandwich<span class="item-desc">Egg-dipped, with Turkey, Ham, Swiss, Mayo and Mustard on Texas Bread</span></div><div class="item-price">$8.00</div></div>
+        <div class="menu-item"><div class="item-name">Buffalo Fried Chicken Sandwich<span class="item-desc">with Blue Cheese on Roll</span></div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Italian Long Dogs on Long Roll<span class="item-desc">with Potatoes, Green Peppers, Chopped Onions</span></div><div class="item-price">$7.30</div></div>
+        <div class="menu-item"><div class="item-name">Corned Beef Special<span class="item-desc">Corned Beef, Swiss Cheese, Cole Slaw On Rye Bread With Russian Dressing</span></div><div class="item-price">$6.10</div></div>
+        <div class="menu-item"><div class="item-name">Tuna Melt<span class="item-desc">Grilled Tuna and Swiss Cheese on Rye</span></div><div class="item-price">$5.85</div></div>
+      </div>
+
+      <!-- DOUBLE-DECKER SANDWICHES -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>Double-Decker Sandwiches</h3>
+        <p class="section-sub">Served on 3 Slices of Toast with Lettuce, Tomato, Mayo and Potato Salad or Cole Slaw &bull; Add Small Fries or Chips for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">1. Sliced Turkey &amp; Bacon Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">2. Tuna &amp; Hard Boiled Egg Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">3. Cold Roast Beef &amp; Cheese Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">4. Cheese &amp; Bacon Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">5. Boiled Ham &amp; American Cheese Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">6. Liverwurst &amp; American Cheese Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">7. Bacon, Lettuce &amp; Tomato Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">8. Corned Beef &amp; Swiss Cheese Club</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">9. Cheeseburger Bacon Club</div><div class="item-price">$8.55</div></div>
+      </div>
+
+      <!-- WRAPS -->
+      <div class="menu-section" data-category="lunch-sandwiches" data-meal="lunch">
+        <h3>Wraps</h3>
+        <p class="section-sub">Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Classic Chicken Wrap (Grilled)<span class="item-desc">Lettuce &amp; Tomato</span></div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Caesar Wrap<span class="item-desc">Romaine, Parmesan, Olives, Croutons &amp; Caesar Dressing</span></div><div class="item-price">$7.95</div></div>
+        <div class="menu-item"><div class="item-name">Buffalo Chicken Blue Cheese Wrap<span class="item-desc">Hot Sauce, Blue Cheese, Lettuce &amp; Tomato</span></div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Ranchero Wrap<span class="item-desc">Cheddar, Bacon, Lettuce, Tomato &amp; Ranch Dressing</span></div><div class="item-price">$8.25</div></div>
+        <div class="menu-item"><div class="item-name">Mexican Chicken Wrap<span class="item-desc">Hot Spice, Lettuce, Tomato, Salsa, Chicken, Sour Cream, Cheddar Cheese &amp; Raw Onion</span></div><div class="item-price">$7.55</div></div>
+        <div class="menu-item"><div class="item-name">Barbeque Chicken &amp; Bacon Wrap<span class="item-desc">Lettuce, Tomato &amp; Fried Onion</span></div><div class="item-price">$8.30</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Nugget Wrap<span class="item-desc">Lettuce, Tomato, Bacon &amp; Ranch Dressing</span></div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Tuna Salad Wrap<span class="item-desc">Lettuce &amp; Tomato</span></div><div class="item-price">$5.55</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Salad Wrap<span class="item-desc">Lettuce &amp; Tomato</span></div><div class="item-price">$5.75</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Club Wrap<span class="item-desc">Lettuce, Tomato, Bacon, Cheddar Cheese &amp; Mayo</span></div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Veggie Wrap<span class="item-desc">Spinach, Tomatoes, Fried Onion, Green Peppers, Roasted Red Peppers, Lettuce &amp; Feta</span></div><div class="item-price">$7.35</div></div>
+      </div>
+
+      <!-- HOAGIES OR GRINDERS -->
+      <div class="menu-section" data-category="steaks-burgers" data-meal="lunch">
+        <h3>Hoagies or Grinders</h3>
+        <p class="section-sub">Served on Long Rolls with Lettuce, Tomato, Onion, Salt, Pepper, Oregano and Mayo or Oil &amp; Vinegar. Grinders are Toasted and Covered With Oven-Melted Cheese. Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Turkey and Cheese</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Ham and Cheese</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Tuna and Cheese</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Jewish Style<span class="item-desc">Corned Beef &amp; Swiss</span></div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Real Roast Beef with Cheese</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Salad with Cheese</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Meatball Sandwich<span class="item-desc">with Melted Mozzarella: $6.00</span></div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Hot Italian Sausage<span class="item-desc">with Green Peppers &amp; Onions &bull; with Melted Mozzarella: $6.50</span></div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Kielbasa<span class="item-desc">with Sauerkraut and/or Fried Green Peppers, Fried Onions and Sauce on Long Roll</span></div><div class="item-price">$7.05</div></div>
+      </div>
+
+      <!-- STEAK SANDWICHES (8OZ.) -->
+      <div class="menu-section" data-category="steaks-burgers" data-meal="lunch">
+        <h3>Steak Sandwiches (8oz.)</h3>
+        <p class="section-sub">Made with 100% Top Sirloin &amp; Served on Long Rolls &bull; Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Steak Sandwich</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Cheesesteak Sandwich</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Pizza Steak</div><div class="item-price">$6.25</div></div>
+        <div class="menu-item"><div class="item-name">Green Pepper Steak</div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Green Pepper Cheesesteak</div><div class="item-price">$6.50</div></div>
+        <div class="menu-item"><div class="item-name">Green Pepper Pizza Steak</div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Baby Portobello Mushroom Steak</div><div class="item-price">$6.20</div></div>
+        <div class="menu-item"><div class="item-name">Baby Portobello Mushroom Cheesesteak</div><div class="item-price">$6.70</div></div>
+        <div class="menu-item"><div class="item-name">Baby Portobello Mushroom Pizza Steak</div><div class="item-price">$6.95</div></div>
+        <div class="menu-item"><div class="item-name">Pepperoni Steak</div><div class="item-price">$6.25</div></div>
+        <div class="menu-item"><div class="item-name">Pepperoni Cheesesteak</div><div class="item-price">$6.75</div></div>
+        <div class="menu-item"><div class="item-name">Pepperoni Pizza Steak</div><div class="item-price">$7.00</div></div>
+        <div class="menu-item"><div class="item-name">Steak Hoagie<span class="item-desc">Lettuce, Tomato, Onion</span></div><div class="item-price">$6.30</div></div>
+        <div class="menu-item"><div class="item-name">Cheesesteak Hoagie<span class="item-desc">Lettuce, Tomato, Onion</span></div><div class="item-price">$6.80</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Steak<span class="item-desc">Made with Real Chicken</span></div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Cheesesteak<span class="item-desc">Made with Real Chicken</span></div><div class="item-price">$6.00</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Cheesesteak Hoagie</div><div class="item-price">$6.80</div></div>
+        <div class="menu-item"><div class="item-name">Buffalo Chicken Cheesesteak<span class="item-desc">with Hot Sauce, American &amp; Blue Cheese</span></div><div class="item-price">$6.75</div></div>
+      </div>
+
+      <!-- SLIDERS (2) -->
+      <div class="menu-section" data-category="steaks-burgers" data-meal="lunch">
+        <h3>Sliders (2)</h3>
+        <p class="section-sub">Served on Mini Buns &bull; Add Small Fries, Chips, Cole Slaw or Potato Salad for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Cheeseburger Sliders (2)</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Salad Sliders (2)</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Tuna Salad Sliders (2)</div><div class="item-price">$5.50</div></div>
+      </div>
+
+      <!-- FROM THE GRILL -->
+      <div class="menu-section" data-category="steaks-burgers" data-meal="lunch">
+        <h3>From The Grill</h3>
+        <p class="section-sub">Choice of Roll: Kaiser or Soft (Brioche) Roll &bull; Add Small French Fries for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">Hamburger on Roll<span class="item-desc">100% Fresh Ground Beef</span></div><div class="item-price">$4.50</div></div>
+        <div class="menu-item"><div class="item-name">Cheeseburger on Roll</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Pizza Burger on Roll</div><div class="item-price">$5.25</div></div>
+        <div class="menu-item"><div class="item-name">Bacon Cheeseburger on Roll</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">Bacon Cheddar Burger on Roll</div><div class="item-price">$7.25</div></div>
+        <div class="menu-item"><div class="item-name">Bacon, Swiss &amp; Portobello Mushroom Burger on Roll</div><div class="item-price">$7.95</div></div>
+        <div class="menu-item"><div class="item-name">Blue Cheese Burger on Roll</div><div class="item-price">$5.75</div></div>
+        <div class="menu-item"><div class="item-name">Blue Cheese, Bacon &amp; Portobello Mushroom Burger on Roll</div><div class="item-price">$8.20</div></div>
+        <div class="menu-item"><div class="item-name">Breakfast Burger on Roll<span class="item-desc">Cheeseburger with (1) Taylor Pork Roll &amp; (1) Egg</span></div><div class="item-price">$7.15</div></div>
+        <div class="menu-item"><div class="item-name">Reuben Burger on Roll<span class="item-desc">Corned Beef, Swiss Cheese, Russian Dressing, Cole Slaw or Sauerkraut</span></div><div class="item-price">$8.50</div></div>
+        <div class="menu-item"><div class="item-name">Texan Burger on Roll<span class="item-desc">Bacon, Lettuce, Tomato, Onion Rings, BBQ Sauce &amp; Cheddar Cheese</span></div><div class="item-price">$8.30</div></div>
+        <div class="menu-item"><div class="item-name">El Diablo Burger on Roll<span class="item-desc">Hot Spice, Hot Sauce, Hot Peppers, Roasted Peppers, Pepper Jack Cheese, Lettuce, Tomatoes &amp; Fried Onions</span></div><div class="item-price">$7.05</div></div>
+        <div class="menu-item"><div class="item-name">California Cheeseburger on Roll<span class="item-desc">Lettuce, Tomato, Onion &amp; Mayo</span></div><div class="item-price">$5.80</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Burger on Roll</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Cheese Burger on Roll</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Turkey California Cheeseburger on Roll<span class="item-desc">Lettuce, Tomato, Onion &amp; Mayo</span></div><div class="item-price">$6.30</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Texan Burger on Roll<span class="item-desc">Bacon, Lettuce, Tomato, Onion Rings, BBQ Sauce &amp; Cheddar Cheese</span></div><div class="item-price">$8.80</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Pepper Jack Cheeseburger on Roll<span class="item-desc">with Bacon, Lettuce &amp; Tomato</span></div><div class="item-price">$8.20</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Chicken Breast on Roll</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">Pork Roll &amp; Cheese on Roll</div><div class="item-price">$4.50</div></div>
+        <div class="menu-item"><div class="item-name">(Real) Prime Rib Sandwich on Roll</div><div class="item-price">$8.50</div></div>
+        <div class="menu-item"><div class="item-name">(2) Hot Dogs on Kaiser Roll or Buns</div><div class="item-price">$5.00</div></div>
+        <div class="menu-item"><div class="item-name">(2) Hot Dogs with Sauerkraut on Kaiser Roll or Buns</div><div class="item-price">$5.50</div></div>
+        <div class="menu-item"><div class="item-name">Gyro on Pita<span class="item-desc">with Lettuce, Tomato, Raw Onions &amp; Cucumber Sauce</span></div><div class="item-price">$6.30</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Gyro on Pita<span class="item-desc">with Lettuce, Tomato, Raw Onions &amp; Cucumber Sauce</span></div><div class="item-price">$6.30</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Souvlaki Sandwich on Pita Bread<span class="item-desc">with Green Peppers, Fried Onions, Lettuce, Tomatoes &amp; Cucumber Sauce</span></div><div class="item-price">$6.80</div></div>
+      </div>
+
+      <!-- MONSTER BURGERS -->
+      <div class="menu-section" data-category="steaks-burgers" data-meal="lunch">
+        <h3>Monster Burgers</h3>
+        <p class="section-sub">Huge Double Patties &bull; All Include Ketchup, Mayo and Mustard on Roll &bull; Add Small French Fries for $1.50.</p>
+
+        <div class="menu-item"><div class="item-name">1. Classic Monster Burger<span class="item-desc">Lettuce, Tomato, Onions, Bacon, Pickles and Cheddar Cheese</span></div><div class="item-price">$11.75</div></div>
+        <div class="menu-item"><div class="item-name">2. Texan Monster Burger<span class="item-desc">Lettuce, Tomato, Onion Rings, Bacon Cheddar Cheese, Pickles &amp; BBQ Sauce</span></div><div class="item-price">$11.75</div></div>
+        <div class="menu-item"><div class="item-name">3. Diablo Monster Burger<span class="item-desc">Hot Spice, Hot Sauce, Hot Peppers, Roasted Peppers, Pepper Jack Cheese, Lettuce, Tomatoes, Fried Onions &amp; Pickles</span></div><div class="item-price">$11.00</div></div>
+      </div>
+
+      <!-- SIDE ORDERS -->
+      <div class="menu-section" data-category="appetizers" data-meal="lunch">
+        <h3>Side Orders</h3>
+
+        <div class="menu-item"><div class="item-name">French Fries</div><div class="item-price">Sm $1.50 / Lg $3.00</div></div>
+        <div class="menu-item"><div class="item-name">Home Fries</div><div class="item-price">Sm $1.50 / Lg $3.00</div></div>
+        <div class="menu-item"><div class="item-name">Sweet Potato Fries (w/ Honey)</div><div class="item-price">Sm $2.00 / Lg $4.00</div></div>
+        <div class="menu-item"><div class="item-name">Garlic Bread</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Cole Slaw (Homemade)</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Potato Salad (Homemade)</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Applesauce</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Mashed Potatoes</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Hot Vegetable<span class="item-desc">Peas or Corn</span></div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Gallon Size Cole Slaw or Potato Salad<span class="item-desc">To Go - Ask in Advance</span></div><div class="item-price">$20.00</div></div>
+      </div>
+
+      <!-- SANDWICH EXTRAS -->
+      <div class="menu-section" data-category="appetizers" data-meal="lunch">
+        <h3>Sandwich Extras</h3>
+
+        <div class="menu-item"><div class="item-name">Cheese<span class="item-desc">Choice of American, Cheddar, Swiss, Provolone, Mozzarella, Pepper Jack, or Cheez Whiz</span></div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Feta Cheese or Blue Cheese</div><div class="item-price">$0.75</div></div>
+        <div class="menu-item"><div class="item-name">Bacon (one slice)</div><div class="item-price">$0.75</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Bacon (one slice)</div><div class="item-price">$0.90</div></div>
+        <div class="menu-item"><div class="item-name">Pepperoni</div><div class="item-price">$0.75</div></div>
+        <div class="menu-item"><div class="item-name">One Meatball</div><div class="item-price">$1.25</div></div>
+        <div class="menu-item"><div class="item-name">Hard Roll / Croissant / Pita Bread</div><div class="item-price">$1.00</div></div>
+        <div class="menu-item"><div class="item-name">Bread Bowl</div><div class="item-price">$2.00</div></div>
+        <div class="menu-item"><div class="item-name">Kaiser Roll instead of Toast</div><div class="item-price">+$0.30</div></div>
+        <div class="menu-item"><div class="item-name">Cucumber Sauce (Tzatziki)</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Green Peppers</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Roasted Red Peppers</div><div class="item-price">$0.75</div></div>
+        <div class="menu-item"><div class="item-name">Mushrooms (Baby Portobellos)</div><div class="item-price">$0.70</div></div>
+        <div class="menu-item"><div class="item-name">Onions</div><div class="item-price">$0.30</div></div>
+        <div class="menu-item"><div class="item-name">Extra Pickles (3)</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Tomatoes (3)</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Green Peppers, Sweet Peppers or Banana Hot Peppers</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Broccoli or Spinach</div><div class="item-price">$0.60</div></div>
+        <div class="menu-item"><div class="item-name">Mild Salsa</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Olives (Sliced)</div><div class="item-price">$0.50</div></div>
+        <div class="menu-item"><div class="item-name">Sauerkraut</div><div class="item-price">$0.50</div></div>
+      </div>
+
+      <!-- FRESH SALADS & SOUP -->
+      <div class="menu-section" data-category="salads" data-meal="lunch">
+        <h3>Fresh Salads &amp; Homemade Soup</h3>
+        <p class="section-sub">Dressings: Separated or Creamy Italian, French, Russian, Ranch, Honey Mustard, Oil &amp; Vinegar, Blue Cheese, Balsamic Vinaigrette &amp; Greek.</p>
+
+        <div class="menu-item"><div class="item-name">Garden Salad<span class="item-desc">with Lettuce, Tomato, Onion, Cucumber, Green Pepper, Olives &amp; Croutons</span></div><div class="item-price">Sm $2.95 / Lg $5.95</div></div>
+        <div class="menu-item"><div class="item-name">Chef's Salad<span class="item-desc">with Ham, Roast Beef, Cheese, Turkey, Hard-Boiled Egg, Lettuce, Tomato, Onion, Cucumber, Green Pepper, Olives &amp; Croutons</span></div><div class="item-price">$8.95</div></div>
+        <div class="menu-item"><div class="item-name">Julienne Salad<span class="item-desc">with Ham, Cheese, Turkey, Lettuce, Tomato, Onion, Cucumber, Green Pepper, Hard-Boiled Egg, Olives &amp; Croutons</span></div><div class="item-price">$8.95</div></div>
+        <div class="menu-item"><div class="item-name">Greek Salad<span class="item-desc">with Pita, Lettuce, Tomato, Cucumber, Green Pepper, Olives, Anchovies, Hard-Boiled Egg, Feta Cheese &amp; Croutons</span></div><div class="item-price">Sm $3.95 / Lg $7.95</div></div>
+        <div class="menu-item"><div class="item-name">Classic Caesar<span class="item-desc">with Romaine Lettuce, Grated Parmesan, Olives, Anchovies (optional), Croutons and Caesar Dressing</span></div><div class="item-price">Sm $3.95 / Lg $7.95</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Chicken Caesar<span class="item-desc">with Romaine Lettuce, Grated Parmesan, Olives, Anchovies (optional), Croutons and Caesar Dressing</span></div><div class="item-price">$8.95</div></div>
+        <div class="menu-item"><div class="item-name">Turkey Club Salad<span class="item-desc">with Turkey, Lettuce, Tomatoes, Green Peppers, Onions, Cucumbers, Bacon, Hard-Boiled Egg, Cheddar Cheese &amp; Croutons</span></div><div class="item-price">$9.95</div></div>
+        <div class="menu-item"><div class="item-name">Cheeseburger Salad<span class="item-desc">with Lettuce, Tomatoes, Onions, Green Peppers, Cucumber, Hard-Boiled Egg &amp; Croutons</span></div><div class="item-price">$8.95</div></div>
+        <div class="menu-item"><div class="item-name">Gyro Salad<span class="item-desc">with Lamb, Pita, Lettuce, Tomatoes, Green Peppers, Onions, Cucumbers, Olives, Capers, Hard-Boiled Egg, Cucumber Sauce, Dressing &amp; Croutons</span></div><div class="item-price">$9.95</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Gyro Salad<span class="item-desc">with Chicken, Pita, Lettuce, Tomatoes, Green Peppers, Onions, Cucumbers, Olives, Capers, Hard-Boiled Egg, Cucumber Sauce Dressing &amp; Croutons</span></div><div class="item-price">$9.95</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Salad Platter<span class="item-desc">with Potato Salad, Lettuce, Tomato, Onion, Cucumber, Green Pepper, Hard-Boiled Egg, Olives &amp; Croutons</span></div><div class="item-price">$8.95</div></div>
+        <div class="menu-item"><div class="item-name">Egg Salad Platter<span class="item-desc">with Potato Salad, Lettuce, Tomato, Onion, Cucumber, Green Pepper, Hard-Boiled Egg, Olives &amp; Croutons</span></div><div class="item-price">$8.75</div></div>
+        <div class="menu-item"><div class="item-name">Tuna Salad Platter<span class="item-desc">with Potato Salad, Lettuce, Tomato, Onion, Cucumber, Green Pepper, Hard-Boiled Egg, Olives &amp; Croutons</span></div><div class="item-price">$9.25</div></div>
+        <div class="menu-item"><div class="item-name">Stuffed Tomato with Chicken or Tuna Salad<span class="item-desc">with Potato Salad, Lettuce, Tomato, Onion, Cucumber, Green Pepper, Hard-Boiled Egg, Olives &amp; Croutons</span></div><div class="item-price">$9.50</div></div>
+        <div class="menu-item"><div class="item-name">Madison Homemade Soup of the Day<span class="item-desc">Ask for a sample &bull; Gallon of Soup to go: $20.00</span></div><div class="item-price">Cup $1.50 / Bowl $2.50 / Bread Bowl $4.50</div></div>
+      </div>
+
+      <!-- GREEK SPECIALTIES -->
+      <div class="menu-section" data-category="platters" data-meal="lunch">
+        <h3>Platters: Greek Specialties</h3>
+        <p class="section-sub">Platters served every day 11:00 AM to 2:15 PM. All Gyros served with Lettuce, Tomato, Onion, Cucumber Sauce, Salt, Pepper &amp; Oregano.</p>
+
+        <div class="menu-item"><div class="item-name">Gyro Sandwich on Pita Bread<span class="item-desc">with French Fries or Soup: $7.75</span></div><div class="item-price">$6.25</div></div>
+        <div class="menu-item"><div class="item-name">Gyro Platter<span class="item-desc">with Small Greek Salad, French Fries or Soup</span></div><div class="item-price">$11.45</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Gyro Sandwich on Pita Bread</div><div class="item-price">$6.25</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Souvlaki Sandwich on Pita Bread<span class="item-desc">Chicken, Sauteed Onions &amp; Green Peppers, Lettuce &amp; Tomatoes &bull; with French Fries or Soup: $7.80</span></div><div class="item-price">$6.30</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Souvlaki Platter<span class="item-desc">with Small Greek Salad, French Fries or Soup</span></div><div class="item-price">$11.75</div></div>
+      </div>
+
+      <!-- HOT SANDWICHES, POULTRY, SEAFOOD, MADISON FAVORITE, LOW-CARB & PLATTER EXTRAS -->
+      <div class="menu-section" data-category="platters" data-meal="lunch">
+        <h3>Platters: Hot Sandwiches, Poultry, Seafood &amp; Low-Carb</h3>
+        <p class="section-sub">Platters served every day 11:00 AM to 2:15 PM.</p>
+
+        <div class="menu-item"><div class="item-name">Madison Favorite: Chopped Sirloin Platter<span class="item-desc">with Fried Onions &amp; Gravy, 2 Vegetables, Soup, Salad and Garlic Roll</span></div><div class="item-price">$11.95</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Parmigiana Platter (Fried - 2 Pieces)<span class="item-desc">Served with 2 Vegetables, Soup, Salad and Garlic Roll</span></div><div class="item-price">$12.50</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Boneless Chicken Platter (2 Pieces)<span class="item-desc">Served with 2 Vegetables, Soup, Salad and Garlic Roll</span></div><div class="item-price">$12.50</div></div>
+        <div class="menu-item"><div class="item-name">Fried Flounder Platter (2 Pieces)<span class="item-desc">Fresh Fish, Breaded on Premises &bull; Served with 2 Vegetables, Soup, Salad and Garlic Roll</span></div><div class="item-price">$13.95</div></div>
+        <div class="menu-item"><div class="item-name">Deviled Crab Platter (Breaded &amp; Fried - 2 Pieces)<span class="item-desc">Served with 2 Vegetables, Soup, Salad and Garlic Roll</span></div><div class="item-price">$13.95</div></div>
+        <div class="menu-item"><div class="item-name">Open-Faced Hot Turkey Sandwich<span class="item-desc">Served on Bread with One Vegetable and Soup or Salad (Add Another Vegetable for $1.50)</span></div><div class="item-price">$8.35</div></div>
+        <div class="menu-item"><div class="item-name">Hot Roast Beef Sandwich<span class="item-desc">Served on Bread with One Vegetable and Soup or Salad (Add Another Vegetable for $1.50)</span></div><div class="item-price">$8.35</div></div>
+        <div class="menu-item"><div class="item-name">Hot Ham Sandwich<span class="item-desc">Served on Bread with One Vegetable and Soup or Salad (Add Another Vegetable for $1.50)</span></div><div class="item-price">$8.35</div></div>
+        <div class="menu-item"><div class="item-name">Low-Carb Selection #1: Grilled Chicken, Hamburger Patty and Salad</div><div class="item-price">$10.50</div></div>
+        <div class="menu-item"><div class="item-name">Low-Carb Selection #2: Cheeseburger Patty, Sliced Prime Rib Steak and Salad</div><div class="item-price">$13.95</div></div>
+      </div>
+
+      <div class="menu-section" data-category="platters" data-meal="lunch">
+        <h3>Platter Extras</h3>
+        <div class="menu-item"><div class="item-name">Breast of Chicken</div><div class="item-price">+$4.00</div></div>
+        <div class="menu-item"><div class="item-name">Hamburger Patty</div><div class="item-price">+$3.50</div></div>
+        <div class="menu-item"><div class="item-name">One Meatball</div><div class="item-price">+$1.50</div></div>
+      </div>
+
+      <!-- SMALLER PORTIONS & DESSERTS -->
+      <div class="menu-section" data-category="kids-desserts" data-meal="lunch">
+        <h3>Smaller Portions for Smaller Appetites and People</h3>
+        <p class="section-sub">No Substitutions, No Deductions.</p>
+
+        <div class="menu-item"><div class="item-name">(1) Hot Dog<span class="item-desc">with 1/2 Order of French Fries</span></div><div class="item-price">$3.25</div></div>
+        <div class="menu-item"><div class="item-name">Mini Hamburger<span class="item-desc">with 1/2 Order of French Fries</span></div><div class="item-price">$4.00</div></div>
+        <div class="menu-item"><div class="item-name">Grilled Cheese<span class="item-desc">with 1/2 Order of French Fries</span></div><div class="item-price">$3.70</div></div>
+        <div class="menu-item"><div class="item-name">Chicken Nuggets (5) or Chicken Fingers (2)<span class="item-desc">with 1/2 Order of French Fries</span></div><div class="item-price">$4.75</div></div>
+        <div class="menu-item"><div class="item-name">Peanut Butter &amp; Jelly<span class="item-desc">Strawberry, Grape or Pineapple Jelly</span></div><div class="item-price">$2.95</div></div>
+      </div>
+
+      <div class="menu-section" data-category="kids-desserts" data-meal="lunch">
+        <h3>Desserts</h3>
+        <p class="section-sub">Ask Your Server for Today's Selection.</p>
+
+        <div class="menu-item"><div class="item-name">Pudding or Jello</div><div class="item-price">$1.50</div></div>
+        <div class="menu-item"><div class="item-name">Slice of Cake or Pie, or Cannoli (1)</div><div class="item-price">$2.50</div></div>
+        <div class="menu-item"><div class="item-name">Pastries</div><div class="item-price">Variable</div></div>
+      </div>
+
+    </div>
+
+    <!-- Catering Callout -->
+    <div class="catering-box">
+      <h3>Hosting a Gathering or Office Breakfast?</h3>
+      <p>Catering for pick-up is available—including gallon-size homemade soup ($20), potato salad ($20), and cole slaw ($20).</p>
+      <p style="margin-top:8px;"><strong>Call <a href="tel:+12159426386" style="text-decoration:underline;">(215) 942-6386</a> for pricing &amp; advance orders.</strong></p>
+    </div>
+  </main>
+
+  <footer>
+    <strong>Cafe Madison Holland</strong><br />
+    295 Buck Rd, Unit #4, Holland, PA 18966 &bull; <a href="tel:+12159426386">(215) 942-6386</a>
+    <div class="social-links">
+      <a class="social-pill" href="https://www.facebook.com/cafemadisonholland/" target="_blank" rel="noopener">Facebook Updates</a>
+      <a class="social-pill" href="https://www.yelp.com/biz/cafe-madison-holland-holland" target="_blank" rel="noopener">Yelp Reviews</a>
+      <a class="social-pill" href="https://maps.apple.com/?q=295+Buck+Rd+%234,+Holland,+PA+18966" target="_blank" rel="noopener">Apple Maps</a>
+      <a class="social-pill" href="https://maps.google.com/?q=295+Buck+Rd+%234,+Holland,+PA+18966" target="_blank" rel="noopener">Google Maps</a>
+    </div>
+    <p style="font-size:0.8rem; margin-top:8px;">All items available while supplies last &bull; Sorry, we do not accept credit cards or checks — Cash Only (ATM available inside).</p>
+  </footer>
+
+  <script>
+    // --- Rotating Photo Showcase ---
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot-btn');
+    const prevBtn = document.querySelector('.showcase-prev');
+    const nextBtn = document.querySelector('.showcase-next');
+    let currentSlide = 0;
+    let slideTimer;
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+        dot.setAttribute('aria-selected', i === currentSlide ? 'true' : 'false');
+      });
+    }
+
+    function resetTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => showSlide(currentSlide + 1), 5000);
+    }
+
+    prevBtn.addEventListener('click', () => { showSlide(currentSlide - 1); resetTimer(); });
+    nextBtn.addEventListener('click', () => { showSlide(currentSlide + 1); resetTimer(); });
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide));
+        resetTimer();
+      });
+    });
+    resetTimer();
+
+    // --- Menu Search + Breakfast/Lunch + Category Filters ---
+    const searchInput = document.getElementById('menuSearch');
+    const mealButtons = document.querySelectorAll('.meal-btn');
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const sections = document.querySelectorAll('.menu-section');
+    const emptyState = document.getElementById('emptyState');
+
+    let activeMeal = 'all';
+    let activeFilter = 'all';
+
+    function filterMenu() {
+      const query = searchInput.value.toLowerCase().trim();
+      let visibleSections = 0;
+
+      sections.forEach(section => {
+        const secMeal = section.dataset.meal;
+        const mealMatch = activeMeal === 'all' || secMeal === 'all-times' || secMeal === activeMeal;
+        const categoryMatch = activeFilter === 'all' || section.dataset.category === activeFilter;
+        const items = section.querySelectorAll('.menu-item');
+        let visibleItems = 0;
+
+        items.forEach(item => {
+          const text = item.textContent.toLowerCase();
+          const matchesSearch = !query || text.includes(query);
+          if (mealMatch && categoryMatch && matchesSearch) {
+            item.style.display = 'flex';
+            visibleItems++;
+          } else {
+            item.style.display = 'none';
+          }
+        });
+
+        const showSection = visibleItems > 0;
+        section.style.display = showSection ? 'block' : 'none';
+        if (showSection) visibleSections++;
+      });
+
+      emptyState.style.display = visibleSections === 0 ? 'block' : 'none';
+    }
+
+    mealButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        mealButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeMeal = btn.dataset.meal;
+
+        // Reset category filter to All Categories when switching meal period
+        activeFilter = 'all';
+        tabButtons.forEach(b => {
+          b.classList.toggle('active', b.dataset.filter === 'all');
+          const tabMeal = b.dataset.meal;
+          b.style.display = (!tabMeal || tabMeal === 'all-times' || activeMeal === 'all' || tabMeal === activeMeal) ? 'inline-block' : 'none';
+        });
+
+        filterMenu();
+      });
+    });
+
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeFilter = btn.dataset.filter;
+        filterMenu();
+      });
+    });
+
+    searchInput.addEventListener('input', filterMenu);
+  </script>
+</body>
+</html>
